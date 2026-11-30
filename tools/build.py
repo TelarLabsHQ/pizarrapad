@@ -63,7 +63,7 @@ def page(path, title, desc, body):
 <body>
 <header class="top"><div class="wrap top-in">
   <span class="tl-wrap"><a class="logo" href="/">{LOGO}<span>{E(NAME)}</span></a><a class="tl-by" href="https://telarlabs.net" title="Telar Labs home"><span>by </span>Telar Labs</a><style>.tl-wrap{{display:flex;align-items:center;min-width:0}}.tl-by{{margin-left:10px;font-size:13px;font-weight:500;line-height:1;color:inherit;opacity:.65;text-decoration:none;white-space:nowrap;flex:none}}.tl-by:hover{{opacity:1;text-decoration:underline}}@media(max-width:560px){{.tl-wrap{{flex-direction:column;align-items:flex-start}}.tl-by{{margin:3px 0 0;font-size:11.5px}}}}</style></span>
-  <nav class="nav"><a href="/tools/">Classroom tools</a><a href="/how-to-use/">How to use</a><a href="/projector/">Use with a projector</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav>
+  <nav class="nav"><a href="/today/">Today</a><a href="/tools/">Classroom tools</a><a href="/how-to-use/">How to use</a><a href="/projector/">Use with a projector</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav>
   <a class="btn btn-sm" href="/board/">Open the board</a>
 </div></header>
 <main id="main">
@@ -73,7 +73,7 @@ def page(path, title, desc, body):
   <div><a class="logo" href="/">{LOGO}<span>{E(NAME)}</span></a>
   <p class="muted">A free whiteboard, blackboard and greenboard for teachers. Part of the {E(ST)} teacher tools.</p></div>
   <div class="foot-cols">
-    <div><h4>Use it</h4><a href="/board/">Open the board</a><a href="/tools/">Classroom tools</a><a href="/tools/timer/">Classroom timer</a><a href="/tools/random-name-picker/">Random name picker</a><a href="/tools/spinner-wheel/">Spinner wheel</a><a href="/tools/pomodoro-timer/">Pomodoro timer</a><a href="/how-to-use/">How to use</a><a href="/projector/">Use with a projector</a><a href="/guides/">Guides</a><a href="/faq/">FAQ</a></div>
+    <div><h4>Use it</h4><a href="/board/">Open the board</a><a href="/today/">Today: schedule and classes</a><a href="/tools/">Classroom tools</a><a href="/tools/timer/">Classroom timer</a><a href="/tools/random-name-picker/">Random name picker</a><a href="/tools/spinner-wheel/">Spinner wheel</a><a href="/tools/pomodoro-timer/">Pomodoro timer</a><a href="/how-to-use/">How to use</a><a href="/projector/">Use with a projector</a><a href="/guides/">Guides</a><a href="/faq/">FAQ</a></div>
     <div><h4><a href="https://telarlabs.net" style="color:inherit;margin:0">{E(ST)}</a></h4><a href="https://telarlabs.net">Telar Labs home</a><a href="https://telarlabs.net/guides/">Telar Labs guides</a><a href="/about/">About</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/contact/">Contact</a></div>
   </div>
 </div>{family_row()}<div class="wrap fine">&copy; {date.today().year} {E(ST)}.</div></footer>
@@ -107,7 +107,7 @@ def home():
     <p class="eyebrow">Free · No sign-up · Works offline</p>
     <h1>The free online board for teachers</h1>
     <p class="hero-sub">Whiteboard, blackboard or greenboard. Write with a stylus, your finger or a mouse, or just type, then show it on your projector or TV.</p>
-    <div class="cta"><a class="btn btn-big" href="/board/">Open the board</a><a class="btn btn-ghost" href="/tools/">⏱ Classroom tools</a><a class="btn btn-ghost" href="/how-to-use/">See how it works</a></div>
+    <div class="cta"><a class="btn btn-big" href="/board/">Open the board</a><a class="btn btn-ghost" href="/today/">📅 Today</a><a class="btn btn-ghost" href="/tools/">⏱ Classroom tools</a><a class="btn btn-ghost" href="/how-to-use/">See how it works</a></div>
   </div>
   <div class="hero-shot" aria-hidden="true">
     <div class="mock mock-green"><span class="chalk t1">Lesson 3: Adding Fractions</span><span class="chalk t2">½ + ¼ = ¾</span><svg viewBox="0 0 200 120"><circle cx="60" cy="60" r="40" fill="none" stroke="#9CCBFF" stroke-width="3"/><path d="M60 20v80M60 60h40" stroke="#9CCBFF" stroke-width="3"/><path d="M120 60h50m-12-10l12 10-12 10" fill="none" stroke="#FFB26B" stroke-width="3" stroke-linecap="round"/></svg></div>
@@ -115,6 +115,7 @@ def home():
   </div>
 </div></section>
 <section class="wrap section"><h2>Free classroom tools</h2><div class="feats">
+<a class="feat" href="/today/" style="text-decoration:none;color:inherit"><h3>📅 Today screen</h3><p>Your day on the projector: what’s now, minutes left and what’s next. Save your class lists once for every tool.</p></a>
 <a class="feat" href="/tools/timer/" style="text-decoration:none;color:inherit"><h3>⏱ Classroom timer</h3><p>A big countdown for the projector, with color warnings and a gentle chime.</p></a>
 <a class="feat" href="/tools/random-name-picker/" style="text-decoration:none;color:inherit"><h3>🎯 Random name picker</h3><p>Pick a student fairly, or make random groups.</p></a>
 <a class="feat" href="/tools/dice/" style="text-decoration:none;color:inherit"><h3>🎲 Dice</h3><p>Roll up to six dice on the big screen for games and math.</p></a>
@@ -288,7 +289,7 @@ def pages():
 
 def extras():
     open(os.path.join(PUB, 'favicon.svg'), 'w').write(LOGO.replace('class="logo-mark" ', 'xmlns="http://www.w3.org/2000/svg" '))
-    urls = ['/', '/board/', '/how-to-use/', '/projector/', '/faq/', '/guides/'] + [f'/guides/{g["slug"]}/' for g in GUIDES] + ['/tools/', '/tools/whiteboard-backgrounds/'] + [t[0] for t in TOOLS] + ['/about/', '/privacy/', '/terms/', '/contact/']
+    urls = ['/', '/board/', '/how-to-use/', '/projector/', '/faq/', '/guides/'] + [f'/guides/{g["slug"]}/' for g in GUIDES] + ['/tools/', '/today/', '/tools/whiteboard-backgrounds/'] + [t[0] for t in TOOLS] + ['/about/', '/privacy/', '/terms/', '/contact/']
     open(os.path.join(PUB, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{URL}{u}</loc></url>\n' for u in urls if u != '/board/') + '</urlset>\n')
     open(os.path.join(PUB, 'robots.txt'), 'w').write(f'User-agent: *\nDisallow: /cdn-cgi/\n\nUser-agent: Mediapartners-Google\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n')
     if CFG['adsense_client']:
@@ -316,13 +317,18 @@ from tools_content import TOOLS, HUB as TOOLS_HUB, CSS as TOOLS_CSS, BG_PAGE
 from tools_more import TOOLS_MORE
 TOOLS = TOOLS + TOOLS_MORE
 TOOLS_HUB = TOOLS_HUB.replace('<a href="/tools/whiteboard-backgrounds/">', ''.join(f'<a href="{t[0]}"><b>{t[2]}</b>{t[6]}</a>' for t in TOOLS_MORE) + '<a href="/tools/whiteboard-backgrounds/">', 1)
+from today import TODAY, TEXT as TODAY_TEXT
+CLSV = _h.md5(open(os.path.join(PUB, 'assets', 'classes.js'), 'rb').read()).hexdigest()[:8]
+CLS_JS = f'<script src="/assets/classes.js?v={CLSV}" defer></script>'
 def tools():
     prose('/tools/', 'Free Classroom Tools: Timer, Pomodoro, Spinner Wheel, Name Picker, Icebreakers', 'Free classroom tools for the projector: a countdown timer, Pomodoro timer, spinner wheel, animal race, random name picker with groups, icebreaker cards, dice and a noise meter. No sign-up, private, works offline.',
           f'{TOOLS_CSS}<h1>Classroom tools</h1>{TOOLS_HUB}')
     for path, title, short, desc, tool, text, _ in TOOLS:
         more = ''.join(f'<li><a href="{p}">{E(s)}</a></li>' for p, _, s, _, _, _, _ in TOOLS if p != path)
         prose(path, title, desc, f'{TOOLS_CSS}<p class="muted" style="font-size:14px;margin:0 0 6px"><a href="/tools/">Classroom tools</a></p><h1>{E(short)}</h1>{tool}{text}'
-              f'<h2>More classroom tools</h2><ul>{more}<li><a href="/board/">The PizarraPad whiteboard</a></li></ul>')
+              f'<h2>More classroom tools</h2><ul>{more}<li><a href="/today/">Today: schedule and my classes</a></li><li><a href="/board/">The PizarraPad whiteboard</a></li></ul>{CLS_JS}')
+    prose('/today/', 'Today: Classroom Schedule Display and My Classes', 'A free visual schedule for your projector: the time, what’s happening now, minutes left and what’s next. Save your class lists once for the name picker, spinner wheel and animal race. No sign-up.',
+          f'{TOOLS_CSS}<p class="muted" style="font-size:14px;margin:0 0 6px"><a href="/tools/">Classroom tools</a></p><h1>Today</h1>{CLS_JS.replace(" defer","")}{TODAY}{TODAY_TEXT}')
     prose(BG_PAGE[0], BG_PAGE[1], BG_PAGE[2], f'<p class="muted" style="font-size:14px;margin:0 0 6px"><a href="/tools/">Classroom tools</a></p><h1>Whiteboard backgrounds</h1>{BG_PAGE[3]}')
 
 if __name__ == '__main__':
@@ -330,7 +336,7 @@ if __name__ == '__main__':
 
     # AdSense: no ad code on error, contact and legal pages (no publisher content)
     import re as _re
-    for _p in ('404.html', 'contact/index.html', 'privacy/index.html', 'terms/index.html'):
+    for _p in ('404.html', 'contact/index.html', 'privacy/index.html', 'terms/index.html', 'today/index.html'):
         _f = os.path.join(PUB, _p)
         if os.path.exists(_f):
             _s = open(_f).read()

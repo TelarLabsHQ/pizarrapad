@@ -84,7 +84,7 @@ WHEEL = '''<div class="tool" id="wh">''' + FS + '''
  <div class="big" id="whOut" style="font-size:clamp(36px,7vw,90px);min-height:1.2em" aria-live="polite"></div>
  <div class="tbar"><button class="go" type="button" id="whGo">Spin</button><label class="ed"><input type="checkbox" id="whRm"> Remove the winner after each spin</label></div>
  <div class="ed" style="margin-top:12px">
-  <textarea id="whList" placeholder="Type names, prizes or topics, one per line"></textarea>
+  <div class="clsbar" data-for="whList"></div><textarea id="whList" placeholder="Type names, prizes or topics, one per line"></textarea>
   <div class="tbar" style="margin-top:10px"><button type="button" id="whShuf">Shuffle</button><button type="button" id="whBack">Put removed items back</button><label>Colors <select id="whPal"><option value="bright">Bright</option><option value="pastel">Pastel</option><option value="chalk">Chalk</option></select></label></div>
   <p class="note" id="whInfo"></p>
  </div>
@@ -176,7 +176,7 @@ RACE = '''<div class="tool" id="ar">''' + FS + '''
  <div class="big" id="arMsg" style="font-size:clamp(30px,6vw,70px);min-height:1.2em" aria-live="polite"></div>
  <div class="tbar"><button class="go" type="button" id="arGo">Start the race</button><label class="ed">Race length <select id="arLen"><option value="8">Quick (8 s)</option><option value="14" selected>Normal (14 s)</option><option value="24">Long (24 s)</option></select></label><label class="ed"><input type="checkbox" id="arSnd" checked> Sound</label></div>
  <div class="ed" style="margin-top:12px">
-  <textarea id="arList" placeholder="One racer per line: names or teams (up to 12)"></textarea>
+  <div class="clsbar" data-for="arList" data-max="12"></div><textarea id="arList" placeholder="One racer per line: names or teams (up to 12)"></textarea>
   <div class="tbar" style="margin-top:10px"><button type="button" id="arShuf">Shuffle the animals</button></div>
   <p class="note" id="arInfo"></p>
  </div>

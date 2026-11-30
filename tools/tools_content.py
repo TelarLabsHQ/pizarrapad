@@ -15,6 +15,7 @@ CSS = '''<style>
 .tool .note{font-size:14px;opacity:.75;text-align:center;margin:8px 0 0}
 .tool:fullscreen .ed{display:none}
 .tbar label{display:flex;align-items:center;gap:6px;font-size:15px}
+.clsbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px;font-size:15px}.clsbar select,.clsbar input{font:inherit;font-size:15px;border-radius:999px;border:2px solid rgba(242,240,228,.35);background:rgba(0,0,0,.18);color:var(--chalk);padding:6px 12px}.clsbar select option{color:#222}.clsbar button{font-size:14px;padding:6px 12px}.clsbar a{color:var(--chalk);font-size:14px;opacity:.85}.clsbar .clsMsg{font-size:14px;opacity:.85;flex-basis:100%}
 .ttiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
 .ttiles a{display:block;border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card);text-decoration:none;color:var(--fg)}
 .ttiles b{display:block;font-size:20px;color:var(--accent);margin-bottom:4px}
@@ -86,7 +87,7 @@ PICKER = '''<div class="tool" id="np">''' + FS + '''
  <div class="tbar"><button class="go" type="button" id="npGo">Pick a name</button><label class="ed"><input type="checkbox" id="npRm" checked> Don’t pick the same name twice</label></div>
  <p class="note" id="npInfo"></p>
  <div class="ed" style="margin-top:14px">
-  <textarea id="npList" placeholder="Type or paste names, one per line"></textarea>
+  <div class="clsbar" data-for="npList"></div><textarea id="npList" placeholder="Type or paste names, one per line"></textarea>
   <div class="tbar" style="margin-top:10px"><button type="button" id="npReset">Put all names back</button><button type="button" id="npShuf">Shuffle the list</button>
    <label>Groups of <select id="npSize"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label><button type="button" id="npGroups">Make groups</button></div>
   <div id="npOut" style="margin-top:12px"></div>

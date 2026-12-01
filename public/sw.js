@@ -1,7 +1,7 @@
 // Offline support: the board (and any page you've opened) works without internet after the first visit.
 // Pages always come from the network first, so updates show right away; the saved copy is used only when offline.
-const CACHE = 'pizarrapad-v6';
-const CORE = ['/board/', '/favicon.svg', '/manifest.webmanifest', '/icons/icon-192.png'];
+const CACHE = 'pizarrapad-v7';
+const CORE = ['/board/', '/favicon.svg', '/manifest.webmanifest', '/icons/icon-192.png', '/assets/daily.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 const keep = (req, r) => { if (r && r.ok && r.type !== 'opaque') { const c = r.clone(); caches.open(CACHE).then(x => x.put(req, c)); } return r; };

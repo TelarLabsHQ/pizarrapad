@@ -30,7 +30,7 @@ TODAY = r'''<div class="tool td" id="td"><button class="fs" type="button" onclic
  </details>
 </section>
 
-<section class="td-card"><h2>💾 Backup</h2>
+<section class="td-card" id="backup"><h2>💾 Backup</h2>
  <p class="muted small">Your schedule, classes, boards and tool settings are saved in this browser only. Download a backup to move them to another computer or keep them safe.</p>
  <div class="td-btns"><button type="button" id="tdBackup">⬇ Download backup</button><label class="btnlike">⬆ Restore from a backup file<input type="file" id="tdRestore" accept=".json,application/json" hidden></label><span class="small muted" id="tdBInfo"></span></div>
 </section>

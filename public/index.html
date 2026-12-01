@@ -46,6 +46,7 @@ var ls=lsKeys();dbNames().then(function(names){if(!Object.keys(ls).length&&!name
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#1D7A50">
 <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-400.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/site.css?v=57f596ad">
+<link rel="manifest" href="/manifest.webmanifest">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4326677240395780" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -68,6 +69,29 @@ var ls=lsKeys();dbNames().then(function(names){if(!Object.keys(ls).length&&!name
     <div class="mock mock-white"><span class="ink">Photosynthesis</span><svg viewBox="0 0 200 60"><path d="M10 40c30-30 60 20 90-10s60 10 90-5" fill="none" stroke="#D7263D" stroke-width="3" stroke-linecap="round"/></svg></div>
   </div>
 </div></section>
+<section class="wrap section"><h2>Today in class</h2><style>
+.dly{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:0 0 18px}
+.dly-c{position:relative;border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--card,#fff);display:flex;flex-direction:column;gap:6px}
+.dly-c.w{border-top:5px solid #1D7A50}.dly-c.q{border-top:5px solid #E36414}
+.dly-l{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.dly-w{font-size:34px;font-weight:700;line-height:1.1;margin:2px 0 0}.dly-w i{font-size:16px;font-weight:400;color:var(--muted);margin-left:8px}
+.dly-m{margin:0;font-size:17px}.dly-e{margin:0;font-style:italic;color:var(--muted)}
+.dly-qq{margin:0;font-size:21px;font-weight:700;line-height:1.3}
+.dly-a{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:auto;padding-top:8px;font-size:15px;font-weight:700}
+.dly-fs{border:1px solid var(--line);background:none;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:inherit}
+.dly-c:fullscreen{justify-content:center;align-items:center;text-align:center;padding:6vh 8vw;background:#203A2F;color:#F2F0E4;border:0;gap:2vh}
+.dly-c:fullscreen .dly-l{color:#FFE16B;font-size:2.4vh}.dly-c:fullscreen .dly-w{font-size:12vh}.dly-c:fullscreen .dly-w i{font-size:3.5vh;color:#B5F0C8}
+.dly-c:fullscreen .dly-m{font-size:4.6vh;max-width:40ch}.dly-c:fullscreen .dly-e{font-size:3.6vh;color:#B5F0C8;max-width:46ch}.dly-c:fullscreen .dly-qq{font-size:7vh;max-width:22ch}
+.dly-c:fullscreen .dly-a{display:none}
+</style><div class="dly">
+<div class="dly-c w" id="dlyW"><span class="dly-l">Word of the day</span><p class="dly-w"><span data-d="word">curious</span><i data-d="pos">adjective</i></p><p class="dly-m" data-d="meaning">Wanting to know or learn about something.</p><p class="dly-e" data-d="example">Mia was curious about how plants drink water, so she asked her teacher.</p>
+<div class="dly-a"><a href="/board/?tpl=word">Put it on the board</a><button type="button" class="dly-fs" data-fs="dlyW">⛶ Full screen</button><a href="/word-of-the-day/">More words and questions</a></div></div>
+<div class="dly-c q" id="dlyQ"><span class="dly-l">Question of the day</span><p class="dly-qq" data-d="q">If you could have any superpower for one day, what would it be and why?</p>
+<div class="dly-a"><button type="button" class="dly-fs" data-fs="dlyQ">⛶ Full screen</button><a href="/word-of-the-day/">More words and questions</a></div></div>
+</div>
+<script src="/assets/daily.js"></script><script>(function(){if(!window.PPDaily)return;var w=PPDaily.word(),q=PPDaily.question();
+function set(k,v){var e=document.querySelector('[data-d="'+k+'"]');if(e)e.textContent=v}set('word',w.word);set('pos',w.pos);set('meaning',w.meaning);set('example','“'+w.example+'”');set('q',q);
+document.querySelectorAll('.dly-fs').forEach(function(b){b.onclick=function(){var c=document.getElementById(b.dataset.fs);if(c.requestFullscreen)c.requestFullscreen();else if(c.webkitRequestFullscreen)c.webkitRequestFullscreen()}});})();</script></section>
 <section class="wrap section"><h2>Free classroom tools</h2><div class="feats">
 <a class="feat" href="/today/" style="text-decoration:none;color:inherit"><h3>📅 Today screen</h3><p>Your day on the projector: what’s now, minutes left and what’s next. Save your class lists once for every tool.</p></a>
 <a class="feat" href="/tools/timer/" style="text-decoration:none;color:inherit"><h3>⏱ Classroom timer</h3><p>A big countdown for the projector, with color warnings and a gentle chime.</p></a>
@@ -94,9 +118,10 @@ var ls=lsKeys();dbNames().then(function(names){if(!Object.keys(ls).length&&!name
   <div><a class="logo" href="/"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#203A2F"/><path d="M8 21c3-6 5-9 7-9s1 7 3 7 3-5 6-8" fill="none" stroke="#F2F0E4" stroke-width="2.4" stroke-linecap="round"/></svg><span>PizarraPad</span></a>
   <p class="muted">A free whiteboard, blackboard and greenboard for teachers. Part of the Telar Labs teacher tools.</p></div>
   <div class="foot-cols">
-    <div><h4>Use it</h4><a href="/board/">Open the board</a><a href="/today/">Today: schedule and classes</a><a href="/tools/">Classroom tools</a><a href="/tools/timer/">Classroom timer</a><a href="/tools/random-name-picker/">Random name picker</a><a href="/tools/spinner-wheel/">Spinner wheel</a><a href="/tools/pomodoro-timer/">Pomodoro timer</a><a href="/how-to-use/">How to use</a><a href="/projector/">Use with a projector</a><a href="/guides/">Guides</a><a href="/faq/">FAQ</a></div>
+    <div><h4>Use it</h4><a href="/board/">Open the board</a><a href="/today/">Today: schedule and classes</a><a href="/word-of-the-day/">Word and question of the day</a><a href="/tools/">Classroom tools</a><a href="/tools/timer/">Classroom timer</a><a href="/tools/random-name-picker/">Random name picker</a><a href="/tools/spinner-wheel/">Spinner wheel</a><a href="/tools/pomodoro-timer/">Pomodoro timer</a><a href="/how-to-use/">How to use</a><a href="/projector/">Use with a projector</a><a href="/guides/">Guides</a><a href="/faq/">FAQ</a></div>
     <div><h4><a href="https://telarlabs.net" style="color:inherit;margin:0">Telar Labs</a></h4><a href="https://telarlabs.net">Telar Labs home</a><a href="https://telarlabs.net/guides/">Telar Labs guides</a><a href="/about/">About</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/contact/">Contact</a></div>
   </div>
 </div><div class="wrap family"><span class="family-h"><a href="https://telarlabs.net">More from Telar Labs</a>:</span><a class="app-telarclips" href="https://clips.telarlabs.net" title="Free motion backgrounds and illustrated scenes for class videos, greetings and school programs.">Telar Clips</a><a class="app-quizpolice" href="https://quizpolice.telarlabs.net" title="Free quiz monitor that shows you when students leave an online quiz.">QuizPolice</a><a class="app-drafttrail" href="https://drafttrail.telarlabs.net" title="Free writing recorder that replays how an essay was written, step by step.">DraftTrail</a><a class="app-tixward" href="https://tixward.telarlabs.net" title="Event tickets and free bookings for courts and rooms, paid directly to organizers. Free for most events.">Tixward</a></div><div class="wrap fine">&copy; 2026 Telar Labs.</div></footer>
+<script src="/assets/pin.js" defer></script><script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));</script>
 </body>
 </html>

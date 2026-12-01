@@ -128,6 +128,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #menu{position:fixed;right:max(16px, env(safe-area-inset-right,0px));top:calc(70px + env(safe-area-inset-top,0px));z-index:7;width:min(320px, calc(100vw - 32px));padding:14px;display:flex;flex-direction:column;gap:14px}
 .seg{display:flex;flex-wrap:wrap;background:var(--chrome-2);border-radius:12px;padding:3px;gap:3px}
 #segTpl button{flex:1 1 30%;min-width:72px}
+#tplBtns button{flex:1 1 45%;min-width:120px}
 .seg button{flex:1;height:40px;border-radius:9px;font-weight:700;font-size:14px}
 .seg button{white-space:nowrap;padding:0 5px;min-width:0;font-size:13px}#segLang button{flex:1 1 28%}
 .seg button[aria-pressed="true"]{background:var(--chrome);box-shadow:0 1px 3px rgba(0,0,0,.15)}
@@ -206,6 +207,8 @@ body{margin:0}
     <div class="seg" id="segBoard"><button data-v="white" data-i="whiteboard">Whiteboard</button><button data-v="black" data-i="blackboard">Blackboard</button><button data-v="green" data-i="greenboard">Greenboard</button></div></div>
   <div><div class="mlbl" data-i="background">Background</div>
     <div class="seg" id="segTpl"><button data-v="plain" data-i="plain">Plain</button><button data-v="lines" data-i="lines">Lines</button><button data-v="grid" data-i="grid">Grid</button><button data-v="dots" data-i="dots">Dots</button><button data-v="staff" data-i="staff">Music staff</button><button data-v="numline" data-i="numline">Number line</button><button data-v="hundred" data-i="hundred">1–100 chart</button></div></div>
+  <div><div class="mlbl" data-i="templates">Templates</div>
+    <div class="seg" id="tplBtns"><button data-k="morning" data-i="tMorning">Morning message</button><button data-k="word" data-i="tWord">Word of the day</button><button data-k="kwl" data-i="tKwl">KWL chart</button><button data-k="exit" data-i="tExit">Exit ticket</button><button data-k="week" data-i="tWeek">Weekly calendar</button></div></div>
   <div><div class="mlbl" data-i="language">Language</div>
     <div class="seg" id="segLang"><button data-v="en" lang="en">English</button><button data-v="es" lang="es">Español</button><button data-v="zh" lang="zh-Hans">中文</button><button data-v="ja" lang="ja">日本語</button><button data-v="ko" lang="ko">한국어</button><button data-v="ru" lang="ru">Русский</button></div><a id="trNote" href="/contact/" target="_blank" rel="noopener" style="display:none;font-size:12.5px;margin-top:6px;color:inherit;opacity:.75" data-i="trNote"></a></div>
   <div class="mlist">
@@ -214,6 +217,7 @@ body{margin:0}
     <button class="mbtn" id="savePdf"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/></svg><span data-i="savePdf">Save all pages as PDF</span></button>
     <button class="mbtn" type="button" id="instBtn" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14"/></svg><span data-i="install">Install PizarraPad as an app</span></button>
     <a class="mbtn" href="/today/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i="todayLink">Today: schedule and my classes</span></a>
+    <a class="mbtn" href="/today/#backup" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><svg class="i" viewBox="0 0 24 24"><path d="M12 15V3m0 12l-4-4m4 4l4-4M4 17v3h16v-3"/></svg><span data-i="backupLink">Backup or move to a new computer</span></a>
     <a class="mbtn" href="/tools/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span data-i="toolsLink">Classroom tools: timer, name picker, dice</span></a>
     <a class="mbtn" href="/guides/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span data-i="ideas">Teaching ideas and guides</span></a>
     <button class="mbtn danger" id="clearBtn"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span data-i="clear">Clear page</span></button>
@@ -231,6 +235,7 @@ body{margin:0}
 </div>
 <div id="toast" class="panel" hidden></div>
 
+<script src="/assets/daily.js"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -692,10 +697,62 @@ function seed(){
   return o;
 }
 
+/* ---------- ready-made templates (Templates in the ⋯ menu, or /board/?tpl=morning|word|kwl|exit|week) ---------- */
+const TPLT={
+ en:{templates:'Templates',tMorning:'Morning message',tWord:'Word of the day',tKwl:'KWL chart',tExit:'Exit ticket',tWeek:'Weekly calendar',backupLink:'Backup or move to a new computer',tplAdded:'Template added on a new page',
+  gm:'Good morning, class!',todayIs:'Today is {d}',willDo:'Today we will:',remember:'Remember:',wotd:'Word of the day',meaning:'Meaning:',useIt:'Use it in a sentence:',yours:'Your sentence:',drawIt:'Draw it:',
+  kwl:'KWL chart',topic:'Topic:',k:'What I Know',w:'What I Want to know',l:'What I Learned',exit:'Exit ticket',name:'Name:',e3:'things I learned',e2:'things I found interesting',e1:'question I still have',week:'This week'},
+ es:{templates:'Plantillas',tMorning:'Mensaje de la mañana',tWord:'Palabra del día',tKwl:'Tabla SQA (KWL)',tExit:'Boleto de salida',tWeek:'Calendario semanal',backupLink:'Copia de seguridad o cambiar de computadora',tplAdded:'Plantilla añadida en una página nueva',
+  gm:'¡Buenos días, clase!',todayIs:'Hoy es {d}',willDo:'Hoy vamos a:',remember:'Recuerden:',wotd:'Palabra del día (inglés)',meaning:'Significado:',useIt:'Úsala en una oración:',yours:'Tu oración:',drawIt:'Dibújala:',
+  kwl:'Tabla SQA',topic:'Tema:',k:'Lo que Sé',w:'Lo que Quiero saber',l:'Lo que Aprendí',exit:'Boleto de salida',name:'Nombre:',e3:'cosas que aprendí',e2:'cosas que me parecieron interesantes',e1:'pregunta que todavía tengo',week:'Esta semana'},
+ zh:{templates:'模板',tMorning:'早安留言',tWord:'每日一词',tKwl:'KWL 表',tExit:'离堂小卡',tWeek:'本周日历',backupLink:'备份或换到新电脑',tplAdded:'已在新页面添加模板',
+  gm:'同学们，早上好！',todayIs:'今天是{d}',willDo:'今天我们要：',remember:'记住：',wotd:'每日英语单词',meaning:'意思：',useIt:'造句：',yours:'你的句子：',drawIt:'画一画：',
+  kwl:'KWL 表',topic:'主题：',k:'我已经知道的',w:'我想知道的',l:'我学到的',exit:'离堂小卡',name:'姓名：',e3:'件我学到的事',e2:'件我觉得有趣的事',e1:'个我还有的问题',week:'本周'},
+ ja:{templates:'テンプレート',tMorning:'朝のメッセージ',tWord:'今日の単語',tKwl:'KWLチャート',tExit:'振り返りカード',tWeek:'週間カレンダー',backupLink:'バックアップ・新しいパソコンへ移す',tplAdded:'新しいページにテンプレートを追加しました',
+  gm:'みなさん、おはようございます！',todayIs:'今日は{d}',willDo:'今日やること：',remember:'わすれずに：',wotd:'今日の英単語',meaning:'意味：',useIt:'文で使ってみよう：',yours:'自分の文：',drawIt:'絵にかこう：',
+  kwl:'KWLチャート',topic:'テーマ：',k:'知っていること',w:'知りたいこと',l:'学んだこと',exit:'振り返りカード',name:'名前：',e3:'学んだこと',e2:'おもしろかったこと',e1:'まだある質問',week:'今週'},
+ ko:{templates:'템플릿',tMorning:'아침 인사',tWord:'오늘의 단어',tKwl:'KWL 차트',tExit:'출구 카드',tWeek:'주간 달력',backupLink:'백업 또는 새 컴퓨터로 옮기기',tplAdded:'새 페이지에 템플릿을 추가했어요',
+  gm:'여러분, 좋은 아침이에요!',todayIs:'오늘은 {d}',willDo:'오늘 할 일:',remember:'기억하세요:',wotd:'오늘의 영어 단어',meaning:'뜻:',useIt:'문장에 써 보기:',yours:'나의 문장:',drawIt:'그려 보기:',
+  kwl:'KWL 차트',topic:'주제:',k:'알고 있는 것',w:'알고 싶은 것',l:'배운 것',exit:'출구 카드',name:'이름:',e3:'가지 배운 것',e2:'가지 흥미로웠던 것',e1:'가지 아직 궁금한 것',week:'이번 주'},
+ ru:{templates:'Шаблоны',tMorning:'Утреннее сообщение',tWord:'Слово дня',tKwl:'Таблица ЗХУ (KWL)',tExit:'Карточка на выходе',tWeek:'Календарь недели',backupLink:'Резервная копия или перенос на новый компьютер',tplAdded:'Шаблон добавлен на новую страницу',
+  gm:'Доброе утро, класс!',todayIs:'Сегодня {d}',willDo:'Сегодня мы:',remember:'Помните:',wotd:'Английское слово дня',meaning:'Значение:',useIt:'Составь предложение:',yours:'Твоё предложение:',drawIt:'Нарисуй:',
+  kwl:'Таблица ЗХУ',topic:'Тема:',k:'Что я Знаю',w:'Что я Хочу узнать',l:'Что я Узнал',exit:'Карточка на выходе',name:'Имя:',e3:'вещи, которые я узнал',e2:'вещи, которые мне были интересны',e1:'вопрос, который у меня остался',week:'Эта неделя'}
+};
+for(const k in TPLT) Object.assign(L[k]||(L[k]={}),TPLT[k]);
+const loc=()=>({zh:'zh-CN',ja:'ja-JP',ko:'ko-KR',ru:'ru-RU',es:'es'}[S.lang]||'en-US');
+function wrapTxt(s,n){const out=[];let line='';for(const w of String(s).split(' ')){if((line+' '+w).trim().length>n&&line){out.push(line);line=w}else line=(line+' '+w).trim()}if(line)out.push(line);return out.join('\n')}
+function buildTpl(k){
+  const o=[], T=(x,y,s,z,b,c)=>o.push({id:uid(),t:'t',x,y,s,z,b:!!b,c:c||'ink'}), R=(x0,y0,x1,y1,c,w)=>o.push({id:uid(),t:'s',k:'rect',c:c||'ink',w:w||3,a:[x0,y0],b:[x1,y1]}), Ln=(x0,y0,x1,y1,c,w)=>o.push({id:uid(),t:'s',k:'line',c:c||'ink',w:w||2,a:[x0,y0],b:[x1,y1]});
+  const now=new Date();
+  if(k==='morning'){ T(40,30,t('gm')+' ☀️',56,1,'blue');
+    T(40,120,t('todayIs').replace('{d}',now.toLocaleDateString(loc(),{weekday:'long',month:'long',day:'numeric'})),36,0,'red');
+    T(40,210,t('willDo'),36,1); for(let i=0;i<3;i++){T(50,275+i*75,(i+1)+'.',34,1,'green'); Ln(100,315+i*75,1150,315+i*75)}
+    T(40,520,t('remember'),36,1,'orange'); Ln(260,560,1150,560); Ln(40,630,1150,630) }
+  else if(k==='word'){ const d=window.PPDaily?PPDaily.word():{word:'curious',pos:'adjective',meaning:'Wanting to know or learn about something.',example:'Mia was curious about how plants drink water.'};
+    T(40,30,t('wotd'),40,1,'blue'); R(40,100,1160,270,'green',4); T(70,122,d.word,80,1); T(74,222,'('+d.pos+')',28,0,'orange');
+    T(40,305,t('meaning'),30,1,'red'); T(40,348,wrapTxt(d.meaning,44),30);
+    T(40,450,t('useIt'),30,1,'red'); T(40,493,wrapTxt(d.example,44),30);
+    T(40,610,t('yours'),30,1,'red'); Ln(40,690,760,690); T(820,305,t('drawIt'),30,1,'red'); R(820,350,1160,700,'ink',2) }
+  else if(k==='kwl'){ T(40,30,t('kwl'),48,1); T(440,44,t('topic'),34,1,'red'); Ln(560,82,1160,82);
+    [[t('k'),'K','blue'],[t('w'),'W','orange'],[t('l'),'L','green']].forEach((c,i)=>{const x=40+i*380; R(x,120,x+360,720,c[2],4); T(x+20,135,c[1],64,1,c[2]); T(x+20,215,wrapTxt(c[0],18),28,1); Ln(x,290,x+360,290,c[2],3)}) }
+  else if(k==='exit'){ T(40,30,t('exit'),52,1,'blue'); T(700,48,t('name'),32,1); Ln(810,84,1160,84);
+    [['3',t('e3'),'green'],['2',t('e2'),'orange'],['1',t('e1'),'red']].forEach((c,i)=>{const y=120+i*200; R(40,y,1160,y+180,c[2],3); T(65,y+20,c[0],80,1,c[2]); T(140,y+45,c[1],32,1)}) }
+  else if(k==='week'){ const m=new Date(now); m.setDate(now.getDate()-((now.getDay()+6)%7)); const f=new Date(m); f.setDate(m.getDate()+4);
+    T(40,30,t('week')+'  ·  '+m.toLocaleDateString(loc(),{month:'short',day:'numeric'})+' – '+f.toLocaleDateString(loc(),{month:'short',day:'numeric'}),44,1,'blue');
+    for(let i=0;i<5;i++){const d=new Date(m); d.setDate(m.getDate()+i); const x=40+i*226, today=d.toDateString()===now.toDateString();
+      R(x,110,x+216,720,today?'red':'ink',today?5:2); T(x+16,124,d.toLocaleDateString(loc(),{weekday:'short'}),32,1,today?'red':'ink'); T(x+16,168,d.toLocaleDateString(loc(),{month:'short',day:'numeric'}),24,0,'blue'); Ln(x,210,x+216,210,today?'red':'ink',2)} }
+  return o;
+}
+function addTpl(k,quiet){ commitEditor(); const pg=S.pages[S.page]; const o=buildTpl(k); if(!o.length) return;
+  if(pg.objs.length){ S.pages.splice(S.page+1,0,{objs:o}); goPage(S.page+1) } else { pg.objs=o; goPage(S.page) }
+  closePopovers(); drawBase(); fit(); save(); if(!quiet) toast(t('tplAdded')) }
+$$('#tplBtns button').forEach(b=>b.addEventListener('click',()=>addTpl(b.dataset.k)));
+
 /* init */
 $('#penOnly').setAttribute('aria-pressed',S.penOnly);
 applyLang(); setTool(S.tool); resize(); syncUndo();
 drawBase(); fit();
+{const q=new URLSearchParams(location.search).get('tpl'); if(q&&/^(morning|word|kwl|exit|week)$/.test(q)){ if(!loaded) S.pages=[{objs:[]}],S.page=0; addTpl(q,true); history.replaceState(null,'',location.pathname)}}
 setTimeout(gcImages,2000);
 document.fonts&&document.fonts.ready.then(()=>{requestBase()});
 })();

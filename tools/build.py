@@ -320,14 +320,15 @@ def guides():
 # ---------------------------------------------------------------- classroom tools
 from tools_content import TOOLS, HUB as TOOLS_HUB, CSS as TOOLS_CSS, BG_PAGE
 from tools_more import TOOLS_MORE
-TOOLS = TOOLS + TOOLS_MORE
-TOOLS_HUB = TOOLS_HUB.replace('<a href="/tools/whiteboard-backgrounds/">', ''.join(f'<a href="{t[0]}"><b>{t[2]}</b>{t[6]}</a>' for t in TOOLS_MORE) + '<a href="/tools/whiteboard-backgrounds/">', 1)
+from tools_more2 import TOOLS_MORE2
+TOOLS = TOOLS + TOOLS_MORE + TOOLS_MORE2
+TOOLS_HUB = TOOLS_HUB.replace('<a href="/tools/whiteboard-backgrounds/">', ''.join(f'<a href="{t[0]}"><b>{t[2]}</b>{t[6]}</a>' for t in TOOLS_MORE + TOOLS_MORE2) + '<a href="/tools/whiteboard-backgrounds/">', 1)
 from today import TODAY, TEXT as TODAY_TEXT
 import daily_page as DP
 CLSV = _h.md5(open(os.path.join(PUB, 'assets', 'classes.js'), 'rb').read()).hexdigest()[:8]
 CLS_JS = f'<script src="/assets/classes.js?v={CLSV}" defer></script>'
 def tools():
-    prose('/tools/', 'Free Classroom Tools: Timer, Pomodoro, Spinner Wheel, Name Picker, Icebreakers', 'Free classroom tools for the projector: a countdown timer, Pomodoro timer, spinner wheel, animal race, random name picker with groups, icebreaker cards, dice and a noise meter. No sign-up, private, works offline.',
+    prose('/tools/', 'Free Classroom Tools: Timer, Group Maker, Scoreboard, Spinner Wheel, Name Picker', 'Free classroom tools for the projector: a countdown timer, stopwatch, Pomodoro timer, random group maker, scoreboard, spinner wheel, coin flip, random number generator, animal race, name picker, icebreaker cards, dice and a noise meter. No sign-up, private, works offline.',
           f'{TOOLS_CSS}<h1>Classroom tools</h1>{TOOLS_HUB}')
     for path, title, short, desc, tool, text, _ in TOOLS:
         more = ''.join(f'<li><a href="{p}">{E(s)}</a></li>' for p, _, s, _, _, _, _ in TOOLS if p != path)

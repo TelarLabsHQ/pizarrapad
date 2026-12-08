@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!--home-domain--><script>(function(){
+var M={"quizpolice.pages.dev":"quizpolice.telarlabs.net","tixward.pages.dev":"tixward.telarlabs.net","drafttrail.pages.dev":"drafttrail.telarlabs.net","drafttrail-c4t.pages.dev":"drafttrail.telarlabs.net","pizarrapad.pages.dev":"pizarrapad.telarlabs.net","telarclips.pages.dev":"clips.telarlabs.net","telar-clips.pages.dev":"clips.telarlabs.net","telarlabs-home.pages.dev":"telarlabs.net","telar-stories.pages.dev":"stories.telarlabs.net"};
+var K=/^(pizarrapad|quizpolice|qp-|tixward|telar-tixward|drafttrail)/,KNOWN=["pizarrapad-images","drafttrail"],to=M[location.hostname];
+function lsKeys(){var o={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(K.test(k))o[k]=localStorage.getItem(k)}}catch(e){}return o}
+function dbNames(){if(!window.indexedDB)return Promise.resolve([]);if(indexedDB.databases)return indexedDB.databases().then(function(d){return d.map(function(x){return x.name}).filter(function(n){return K.test(n||"")})},function(){return []});return Promise.resolve([])}
+function dump(name){return new Promise(function(res){var rq=indexedDB.open(name);rq.onerror=function(){res(null)};rq.onsuccess=function(){var db=rq.result,N=[].slice.call(db.objectStoreNames),out=[];if(!N.length){db.close();return res(null)}
+ var tx=db.transaction(N,"readonly");N.forEach(function(n){var os=tx.objectStore(n),s={name:n,keyPath:os.keyPath,autoIncrement:os.autoIncrement,indexes:[].slice.call(os.indexNames).map(function(i){var x=os.index(i);return {name:i,keyPath:x.keyPath,unique:x.unique,multiEntry:x.multiEntry}}),items:[]};out.push(s);
+  var c=os.openCursor();c.onsuccess=function(){var r=c.result;if(r){s.items.push([r.primaryKey,r.value]);r.continue()}}});
+ tx.oncomplete=function(){db.close();res(out.some(function(s){return s.items.length})?{name:name,version:db.version,stores:out}:null)};tx.onerror=function(){res(null)}}})}
+function restore(d){return new Promise(function(res){var mk=function(db){d.stores.forEach(function(s){if(!db.objectStoreNames.contains(s.name)){var os=db.createObjectStore(s.name,s.keyPath==null?{autoIncrement:s.autoIncrement}:{keyPath:s.keyPath,autoIncrement:s.autoIncrement});s.indexes.forEach(function(x){os.createIndex(x.name,x.keyPath,{unique:x.unique,multiEntry:x.multiEntry})})}})};
+ var put=function(db){var N=d.stores.map(function(s){return s.name}).filter(function(n){return db.objectStoreNames.contains(n)});if(!N.length){db.close();return res()}var tx=db.transaction(N,"readwrite");
+  d.stores.forEach(function(s){if(N.indexOf(s.name)<0)return;var os=tx.objectStore(s.name);s.items.forEach(function(it){if(os.keyPath==null)os.put(it[1],it[0]);else os.put(it[1])})});tx.oncomplete=tx.onerror=function(){db.close();res()}};
+ var rq=indexedDB.open(d.name,d.version);rq.onupgradeneeded=function(){mk(rq.result)};rq.onsuccess=function(){put(rq.result)};
+ rq.onerror=function(e){e.preventDefault&&e.preventDefault();var r2=indexedDB.open(d.name);r2.onsuccess=function(){put(r2.result)};r2.onerror=function(){res()}}})}
+// ---- on the new address: receive work moved from an old address
+if(!to){if(/[?&]telar-move=1/.test(location.search)&&window.opener){var OK=Object.keys(M).map(function(h){return location.protocol+"//"+h});
+  addEventListener("message",function(e){if(OK.indexOf(e.origin)<0||!e.data||e.data.t!=="telar-move-data")return;var ls=e.data.ls||{},clash=Object.keys(ls).filter(function(k){var v=null;try{v=localStorage.getItem(k)}catch(x){}return v!==null&&v!==ls[k]});
+   var all=!clash.length||confirm("This new address already has some saved work. Replace it with the work from the old address?\n\nOK = use the old address’s work. Cancel = keep both where possible.");
+   try{Object.keys(ls).forEach(function(k){if(all||localStorage.getItem(k)===null)localStorage.setItem(k,ls[k])})}catch(x){}
+   Promise.all((e.data.idb||[]).map(restore)).then(function(){try{e.source.postMessage({t:"telar-move-done"},e.origin)}catch(x){}location.replace(e.data.path||"/")})});
+  window.opener.postMessage({t:"telar-move-ready"},"*")}return}
+// ---- on an old address
+var url=location.protocol+"//"+to+location.pathname+location.search+location.hash,go=function(){location.replace(url)};
+try{if(localStorage.getItem("telar-moved")){go();return}}catch(e){}
+var ls=lsKeys();dbNames().then(function(names){if(!Object.keys(ls).length&&!names.length){go();return}
+ var show=function(){try{if(sessionStorage.getItem("telar-stay"))return}catch(e){}
+  var b=document.createElement("div");b.setAttribute("role","dialog");b.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483646;max-width:560px;margin:0 auto;background:#fff;color:#14181f;border:1px solid #d9dde5;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:16px 18px;font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif";
+  b.innerHTML='<b style="font-size:17px">We have a new address: '+to+'</b><p style="margin:6px 0 12px">Your saved work is on this old address. Move it to the new one, so it’s there next time.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button data-a="mv" style="background:#1d6b4f;color:#fff;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer">Move my work and go there</button><button data-a="go" style="background:#fff;border:1px solid #c8ccd4;border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer">Go without it</button><button data-a="no" style="background:none;border:0;padding:10px 6px;font:inherit;color:#5b6474;cursor:pointer;text-decoration:underline">Not now</button></div><p data-m style="margin:10px 0 0;color:#5b6474;display:none"></p>';
+  document.body.appendChild(b);var msg=function(t){var p=b.querySelector("[data-m]");p.style.display="block";p.textContent=t};
+  b.querySelector('[data-a="no"]').onclick=function(){try{sessionStorage.setItem("telar-stay","1")}catch(e){}b.remove()};
+  b.querySelector('[data-a="go"]').onclick=go;
+  b.querySelector('[data-a="mv"]').onclick=function(){var w=window.open(location.protocol+"//"+to+"/?telar-move=1");if(!w){msg("Your browser blocked the new tab. Allow pop-ups for this site, then try again.");return}msg("Moving your work…");
+   addEventListener("message",function(e){if(e.origin!==location.protocol+"//"+to||!e.data)return;
+    if(e.data.t==="telar-move-ready")Promise.all(names.map(dump)).then(function(idb){w.postMessage({t:"telar-move-data",ls:lsKeys(),idb:idb.filter(Boolean),path:location.pathname+location.search+location.hash},location.protocol+"//"+to)});
+    if(e.data.t==="telar-move-done"){try{localStorage.setItem("telar-moved","1")}catch(x){}msg("✓ Moved. Your work is now at "+to+".");setTimeout(go,1500)}})}};
+ if(document.body)show();else addEventListener("DOMContentLoaded",show)})})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classroom Scoreboard: Free Team Points Board for the Projector | PizarraPad</title>
+<meta name="description" content="A free scoreboard for classroom games: 2 to 8 teams with names, big + and − buttons, a crown for the leader and a ranking. Full screen for the projector, saved in your browser.">
+<link rel="canonical" href="https://pizarrapad.telarlabs.net/tools/scoreboard/">
+<meta property="og:title" content="Classroom Scoreboard: Free Team Points Board for the Projector | PizarraPad"><meta property="og:description" content="A free scoreboard for classroom games: 2 to 8 teams with names, big + and − buttons, a crown for the leader and a ranking. Full screen for the projector, saved in your browser."><meta property="og:url" content="https://pizarrapad.telarlabs.net/tools/scoreboard/">
+<meta property="og:image" content="https://pizarrapad.telarlabs.net/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#1D7A50">
+<link rel="preload" href="/assets/fonts/atkinson-hyperlegible-400.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/site.css?v=57f596ad">
+<link rel="manifest" href="/manifest.webmanifest">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4326677240395780" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <span class="tl-wrap"><a class="logo" href="/"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#203A2F"/><path d="M8 21c3-6 5-9 7-9s1 7 3 7 3-5 6-8" fill="none" stroke="#F2F0E4" stroke-width="2.4" stroke-linecap="round"/></svg><span>PizarraPad</span></a><a class="tl-by" href="https://telarlabs.net" title="Telar Labs home"><span>by </span>Telar Labs</a><style>.tl-wrap{display:flex;align-items:center;min-width:0}.tl-by{margin-left:10px;font-size:13px;font-weight:500;line-height:1;color:inherit;opacity:.65;text-decoration:none;white-space:nowrap;flex:none}.tl-by:hover{opacity:1;text-decoration:underline}@media(max-width:560px){.tl-wrap{flex-direction:column;align-items:flex-start}.tl-by{margin:3px 0 0;font-size:11.5px}}</style></span>
+  <nav class="nav"><a href="/today/">Today</a><a href="/tools/">Classroom tools</a><a href="/how-to-use/">How to use</a><a href="/projector/">Use with a projector</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav>
+  <a class="btn btn-sm" href="/board/">Open the board</a>
+</div></header>
+<main id="main">
+<article class="wrap prose"><style>
+.tool{background:var(--board);color:var(--chalk);border-radius:22px;padding:56px 22px 22px;margin:8px 0 34px;position:relative;box-shadow:0 14px 34px rgba(16,32,24,.18)}
+.tool:fullscreen{border-radius:0;display:flex;flex-direction:column;justify-content:safe center;overflow:auto;padding:4vh 5vw}
+.tool .tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-bottom:12px}
+.tool button,.tool select{font:inherit;font-weight:700;font-size:16px;border-radius:999px;border:2px solid rgba(242,240,228,.35);background:transparent;color:var(--chalk);padding:8px 16px;cursor:pointer;touch-action:manipulation}
+.tool button.on,.tool .go{background:var(--chalk);color:var(--board);border-color:var(--chalk)}
+.tool button:disabled{opacity:.4;cursor:default}
+.tool .fs{position:absolute;top:12px;right:12px;padding:6px 12px;font-size:14px}
+.tool .big{font-family:var(--display);text-align:center;line-height:1.05;margin:8px 0}
+.tool textarea{width:100%;min-height:150px;border-radius:12px;border:2px solid rgba(242,240,228,.3);background:rgba(0,0,0,.18);color:var(--chalk);font:16px/1.5 var(--body);padding:10px}
+.tool .note{font-size:14px;opacity:.75;text-align:center;margin:8px 0 0}
+.tool:fullscreen .ed{display:none}
+.tbar label{display:flex;align-items:center;gap:6px;font-size:15px}
+.clsbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px;font-size:15px}.clsbar select,.clsbar input{font:inherit;font-size:15px;border-radius:999px;border:2px solid rgba(242,240,228,.35);background:rgba(0,0,0,.18);color:var(--chalk);padding:6px 12px}.clsbar select option{color:#222}.clsbar button{font-size:14px;padding:6px 12px}.clsbar a{color:var(--chalk);font-size:14px;opacity:.85}.clsbar .clsMsg{font-size:14px;opacity:.85;flex-basis:100%}
+.ttiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
+.ttiles a{display:block;border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card);text-decoration:none;color:var(--fg)}
+.ttiles b{display:block;font-size:20px;color:var(--accent);margin-bottom:4px}
+</style><p class="muted" style="font-size:14px;margin:0 0 6px"><a href="/tools/">Classroom tools</a></p><h1>Classroom scoreboard</h1><div class="tool" id="sb"><button class="fs" type="button" onclick="const t=this.parentElement;if(document.fullscreenElement)document.exitFullscreen();else if(t.requestFullscreen)t.requestFullscreen();else if(t.webkitRequestFullscreen)t.webkitRequestFullscreen()">⛶ Full screen</button>
+ <div class="tbar ed"><label>Teams <select id="sbN"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></label>
+  <label>Points per tap <select id="sbStep"><option>1</option><option>2</option><option>5</option><option>10</option></select></label>
+  <button type="button" id="sbReset">Reset scores</button><button type="button" id="sbSort">Show ranking</button></div>
+ <div class="sb-grid" id="sbGrid"></div>
+ <p class="note ed">Tap a team name to rename it. Tap + or − to change the score. Scores are kept in this browser.</p>
+</div>
+<style>
+.sb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.sb-t{border-radius:18px;padding:14px;text-align:center;border:3px solid var(--c);background:rgba(0,0,0,.12)}
+.sb-t input{width:100%;text-align:center;background:transparent;border:0;border-bottom:2px dashed rgba(242,240,228,.3);color:var(--c);font:inherit;font-family:var(--display);font-size:clamp(22px,2.6vw,38px);padding:2px}
+.sb-s{font-family:var(--display);font-size:clamp(70px,10vw,150px);line-height:1.05;margin:6px 0;transition:transform .15s}
+.sb-s.bump{transform:scale(1.15)}
+.sb-b{display:flex;gap:10px;justify-content:center}.sb-b button{font-size:28px!important;width:64px;height:56px;padding:0!important}
+.sb-t.top{box-shadow:0 0 0 4px #F2C94C}.sb-t.top .sb-s::after{content:" 👑";font-size:.4em;vertical-align:middle}
+</style>
+<script>(()=>{let AC=null;function chime(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();[523,659,784,1047].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.connect(g);g.connect(AC.destination);const t=AC.currentTime+i*.18;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.9);o.start(t);o.stop(t+1)})}catch(e){}}
+function tick(f){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f||880;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.08,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.08);o.start();o.stop(AC.currentTime+.1)}catch(e){}}
+const store={get:(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const $=i=>document.getElementById(i);const COL=['#F28B82','#7FD1E8','#F2C94C','#A8E6A1','#C9A7F5','#FFB570','#F5A3D3','#B8D4F5'];
+let S=JSON.parse(store.get('pp-score','null')||'null')||{n:4,step:1,t:[]};
+function ensure(){for(let i=0;i<8;i++)if(!S.t[i])S.t[i]={name:'Team '+(i+1),s:0}}
+const save=()=>store.set('pp-score',JSON.stringify(S));
+function draw(order){ensure();const T=S.t.slice(0,S.n).map((x,i)=>({...x,i}));const idx=order?T.slice().sort((a,b)=>b.s-a.s):T;const max=Math.max(...T.map(x=>x.s));
+ $('sbGrid').innerHTML=idx.map(x=>'<div class="sb-t'+(max>0&&x.s===max?' top':'')+'" style="--c:'+COL[x.i]+'"><input value="'+x.name.replace(/"/g,'&quot;')+'" data-i="'+x.i+'" aria-label="Team name"><div class="sb-s" id="sbS'+x.i+'">'+x.s+'</div><div class="sb-b"><button type="button" data-d="-1" data-i="'+x.i+'" aria-label="Minus">−</button><button type="button" class="go" data-d="1" data-i="'+x.i+'" aria-label="Plus">+</button></div></div>').join('');
+ $('sbGrid').querySelectorAll('input').forEach(e=>e.oninput=()=>{S.t[+e.dataset.i].name=e.value;save()});
+ $('sbGrid').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.t[i].s+=(+b.dataset.d)*S.step;save();tick(b.dataset.d>0?988:440);draw();const el=$('sbS'+i);el.classList.add('bump');setTimeout(()=>el.classList.remove('bump'),150)})}
+$('sbN').value=S.n;$('sbStep').value=S.step;
+$('sbN').onchange=()=>{S.n=+$('sbN').value;save();draw()};$('sbStep').onchange=()=>{S.step=+$('sbStep').value;save()};
+$('sbReset').onclick=()=>{if(!confirm('Set every team back to 0?'))return;S.t.forEach(x=>x.s=0);save();draw()};
+$('sbSort').onclick=()=>{draw(true);chime()};draw()})();</script><h2>How to use the classroom scoreboard</h2>
+<ol><li><b>Choose the number of teams</b>, from 2 to 8.</li>
+<li><b>Rename the teams.</b> Tap “Team 1” and type a name, like a house name, a table number or a fun team name the class chooses.</li>
+<li><b>Add points</b> with the + and − buttons. Change <i>Points per tap</i> to 5 or 10 for bigger games.</li>
+<li><b>Show it full screen</b> on the projector. The leading team gets a gold outline and a crown.</li>
+<li><b>Show ranking</b> puts the teams in order, from first to last, at the end of the game.</li></ol>
+<h2>Games that work well with a scoreboard</h2>
+<ul><li><b>Review quiz:</b> ask a question, the first team to answer correctly gets a point. Mix in harder “bonus” questions worth 5.</li>
+<li><b>Spelling or math bee</b> in teams, taking turns.</li>
+<li><b>Table points</b> for routines: the table that is ready first, cleans up best or works quietly earns a point.</li>
+<li><b>Sports fest or house points</b> across a week, since the scores stay saved in the browser.</li>
+<li><b>Debate rounds</b> scored by the class.</li></ul>
+<p>Need teams first? Make them with the <a href="/tools/group-maker/">random group maker</a>. Need a fair way to decide who goes first? Use the <a href="/tools/coin-flip/">coin flip</a> or <a href="/tools/dice/">dice</a>.</p>
+<h2>Keeping it positive</h2>
+<p>Team points work best when they reward effort, teamwork and good behavior, not only right answers. Give every team a chance to score, keep games short, and celebrate the effort of the teams that didn’t win.</p>
+<h2>Questions</h2>
+<h3>Do the scores stay if I close the page?</h3><p>Yes. Scores and team names are saved in this browser until you press Reset scores.</p>
+<h3>Can I use it on a phone and show it on the TV?</h3><p>Open it on the computer connected to the TV or projector and press Full screen. The buttons are big enough to tap on a touch screen too.</p><h2>More classroom tools</h2><ul><li><a href="/tools/timer/">Classroom timer</a></li><li><a href="/tools/random-name-picker/">Random name picker</a></li><li><a href="/tools/dice/">Classroom dice</a></li><li><a href="/tools/noise-meter/">Noise meter</a></li><li><a href="/tools/pomodoro-timer/">Pomodoro timer</a></li><li><a href="/tools/spinner-wheel/">Spinner wheel</a></li><li><a href="/tools/animal-race/">Animal race</a></li><li><a href="/tools/icebreaker-cards/">Icebreaker cards</a></li><li><a href="/tools/group-maker/">Random group maker</a></li><li><a href="/tools/coin-flip/">Coin flip</a></li><li><a href="/tools/random-number-generator/">Random number generator</a></li><li><a href="/tools/stopwatch/">Stopwatch</a></li><li><a href="/today/">Today: schedule and my classes</a></li><li><a href="/board/">The PizarraPad whiteboard</a></li></ul><script src="/assets/classes.js?v=2236fc0d" defer></script></article>
+</main>
+<footer class="foot"><div class="wrap foot-in">
+  <div><a class="logo" href="/"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#203A2F"/><path d="M8 21c3-6 5-9 7-9s1 7 3 7 3-5 6-8" fill="none" stroke="#F2F0E4" stroke-width="2.4" stroke-linecap="round"/></svg><span>PizarraPad</span></a>
+  <p class="muted">A free whiteboard, blackboard and greenboard for teachers. Part of the Telar Labs teacher tools.</p></div>
+  <div class="foot-cols">
+    <div><h4>Use it</h4><a href="/board/">Open the board</a><a href="/today/">Today: schedule and classes</a><a href="/word-of-the-day/">Word and question of the day</a><a href="/tools/">Classroom tools</a><a href="/tools/timer/">Classroom timer</a><a href="/tools/random-name-picker/">Random name picker</a><a href="/tools/spinner-wheel/">Spinner wheel</a><a href="/tools/pomodoro-timer/">Pomodoro timer</a><a href="/how-to-use/">How to use</a><a href="/projector/">Use with a projector</a><a href="/guides/">Guides</a><a href="/faq/">FAQ</a></div>
+    <div><h4><a href="https://telarlabs.net" style="color:inherit;margin:0">Telar Labs</a></h4><a href="https://telarlabs.net">Telar Labs home</a><a href="https://telarlabs.net/guides/">Telar Labs guides</a><a href="/about/">About</a><a href="/privacy/">Privacy policy</a><a href="/terms/">Terms of use</a><a href="/contact/">Contact</a></div>
+  </div>
+</div><div class="wrap family"><span class="family-h"><a href="https://telarlabs.net">More from Telar Labs</a>:</span><a class="app-telarclips" href="https://clips.telarlabs.net" title="Free motion backgrounds and illustrated scenes for class videos, greetings and school programs.">Telar Clips</a><a class="app-quizpolice" href="https://quizpolice.telarlabs.net" title="Free quiz monitor that shows you when students leave an online quiz.">QuizPolice</a><a class="app-drafttrail" href="https://drafttrail.telarlabs.net" title="Free writing recorder that replays how an essay was written, step by step.">DraftTrail</a><a class="app-tixward" href="https://tixward.telarlabs.net" title="Event tickets and free bookings for courts and rooms, paid directly to organizers. Free for most events.">Tixward</a></div><div class="wrap fine">&copy; 2026 Telar Labs.</div></footer>
+<script src="/assets/pin.js" defer></script><script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));</script>
+</body>
+</html>

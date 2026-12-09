@@ -356,3 +356,4 @@ if __name__ == '__main__':
     # old *.pages.dev address: send fresh visitors to the real domain (tools/home_domain.py)
     import home_domain as _hd; _hd.inject(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public'))
     import sitemap_lastmod as _sl; _sl.stamp(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public'))
+    import ai_ready as _ai; _ai.apply(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public'), 'PizarraPad', 'https://pizarrapad.telarlabs.net', 'A free online whiteboard, blackboard and greenboard for the classroom projector or TV, plus free classroom tools: countdown timer, stopwatch, Pomodoro timer, spinner wheel, random name picker, random group maker, scoreboard, coin flip, dice, random number generator and a noise meter.', ('/tools/',), category='EducationalApplication', skip_prefixes=())

@@ -1,0 +1,48 @@
+# PizarraPad
+
+> A free online whiteboard, blackboard and greenboard for the classroom projector or TV, plus free classroom tools: countdown timer, stopwatch, Pomodoro timer, spinner wheel, random name picker, random group maker, scoreboard, coin flip, dice, random number generator and a noise meter.
+
+PizarraPad is free to use, with no sign-up, and works in any web browser on phones and computers. It is made by Telar Labs (https://telarlabs.net), a small independent studio.
+
+## Tools
+
+- [Whiteboard Backgrounds: Handwriting Lines, Graph Paper, Music Staff and More](https://pizarrapad.telarlabs.net/tools/whiteboard-backgrounds/): Free whiteboard backgrounds for the classroom projector: handwriting lines, graph paper, dot paper, music staff, number line and a 1–100 chart. Write on top, save as PDF.
+- [Classroom Timer: Free Big-Screen Countdown for Teachers](https://pizarrapad.telarlabs.net/tools/timer/): A free classroom countdown timer for the projector or TV: 1 to 30 minutes, full screen, color warnings and a gentle chime. No sign-up, works offline.
+- [Random Name Picker for the Classroom (Free, with Groups)](https://pizarrapad.telarlabs.net/tools/random-name-picker/): A free random name picker for teachers: paste your class list, pick names fairly without repeats, and make random groups. Full screen for the projector. Private, no sign-up.
+- [Online Dice for the Classroom: Roll 1 to 6 Dice](https://pizarrapad.telarlabs.net/tools/dice/): Free online dice for the classroom: roll 1 to 6 big dice on the projector, with totals. Math and review game ideas included. No sign-up.
+- [Classroom Noise Meter: Free Traffic-Light Sound Level](https://pizarrapad.telarlabs.net/tools/noise-meter/): A free classroom noise meter with traffic lights for silent work, partner talk and group work. Uses the microphone only to measure loudness; nothing is recorded.
+- [Pomodoro Timer for the Classroom: Focus and Break Intervals (Free)](https://pizarrapad.telarlabs.net/tools/pomodoro-timer/): A free Pomodoro timer for the classroom and studying: 25 minutes of focus and 5-minute breaks, or your own steps and stations. Big full-screen countdown, chime between steps, starts the next step by itself.
+- [Spinner Wheel: Free Random Name and Prize Wheel for the Classroom](https://pizarrapad.telarlabs.net/tools/spinner-wheel/): A free spinner wheel for the classroom: type names, prizes or topics and spin. Ticking sound, remove the winner, full screen for the projector. Fair and random, no sign-up.
+- [Animal Race: A Fun Random Name Picker Game for the Classroom](https://pizarrapad.telarlabs.net/tools/animal-race/): A free animal race for the classroom: each student or team gets a cute animal, and they race to the finish line. A fun, fair way to pick a winner or who goes first. Full screen for the projector.
+- [Icebreaker Cards: Would You Rather, This or That and More for the Classroom](https://pizarrapad.telarlabs.net/tools/icebreaker-cards/): Free icebreaker cards for the projector: Would you rather, This or that, Finish the sentence, Get to know you, Quick draw, Two truths and a lie, or your own cards. With a timer, no sign-up.
+- [Random Group Maker: Free Team Generator for the Classroom](https://pizarrapad.telarlabs.net/tools/group-maker/): A free random group generator for teachers: paste your class list and split it into groups by number of groups or people per group. Pick a leader, show it full screen, copy the groups. No sign-up.
+- [Classroom Scoreboard: Free Team Points Board for the Projector](https://pizarrapad.telarlabs.net/tools/scoreboard/): A free scoreboard for classroom games: 2 to 8 teams with names, big + and − buttons, a crown for the leader and a ranking. Full screen for the projector, saved in your browser.
+- [Flip a Coin: Free Heads or Tails Coin Toss for the Classroom](https://pizarrapad.telarlabs.net/tools/coin-flip/): Flip a coin online: a free, fair heads or tails coin toss with a 3D spinning coin, your own labels and a running tally. Big and full screen for the projector.
+- [Random Number Generator for the Classroom: Pick a Number (No Repeats)](https://pizarrapad.telarlabs.net/tools/random-number-generator/): A free random number generator for teachers: pick one or many numbers in any range, with no repeats, a history and a big full-screen display. Great for calling class numbers, raffles and bingo.
+- [Online Stopwatch with Laps: Big Full-Screen Stopwatch for the Classroom](https://pizarrapad.telarlabs.net/tools/stopwatch/): A free online stopwatch with laps for the classroom: big full-screen display, keyboard shortcuts and accurate timing even in a background tab. For transitions, reading fluency, experiments and PE.
+
+## Guides
+
+- [How to Use a Tablet and Stylus as a Classroom Whiteboard](https://pizarrapad.telarlabs.net/guides/tablet-stylus-classroom-whiteboard/): Turn a Samsung Galaxy Tab with S Pen, an iPad with Apple Pencil or another tablet into a whiteboard on your classroom TV or projector, step by step.
+- [How to Teach Math on a Projector: Grids, Number Lines and Worked Examples](https://pizarrapad.telarlabs.net/guides/teach-math-on-projector/): Practical ways to teach math on a classroom projector or TV with a digital board: grid pages, number lines, graphs, worked examples and student practice.
+- [How to Use an Online Whiteboard for Tutoring Over Zoom, Google Meet or Teams](https://pizarrapad.telarlabs.net/guides/whiteboard-for-online-tutoring/): Share a free online whiteboard in a video call: which window to share in Zoom, Google Meet and Microsoft Teams, writing with a tablet, and tips for clear lessons.
+
+## Pages
+
+- [How to Use PizarraPad](https://pizarrapad.telarlabs.net/how-to-use/): Step-by-step guide to the PizarraPad tools: pen, highlighter, eraser, text, shapes, laser, pages and saving.
+- [Use PizarraPad with a Projector or TV](https://pizarrapad.telarlabs.net/projector/): How to show PizarraPad on a classroom projector, TV or smart board from a laptop, tablet or phone.
+- [Frequently Asked Questions](https://pizarrapad.telarlabs.net/faq/): Answers to common questions about PizarraPad.
+- [PizarraPad Guides for Teachers](https://pizarrapad.telarlabs.net/guides/): Practical guides for teaching with a board on a projector, TV, tablet or video call.
+- [Free Classroom Tools: Timer, Group Maker, Scoreboard, Spinner Wheel, Name Picker](https://pizarrapad.telarlabs.net/tools/): Free classroom tools for the projector: a countdown timer, stopwatch, Pomodoro timer, random group maker, scoreboard, spinner wheel, coin flip, random number generator, animal race, name picker, icebreaker cards, dice and a noise meter. No sign-up, private, works offline.
+- [Today: Classroom Schedule Display and My Classes](https://pizarrapad.telarlabs.net/today/): A free visual schedule for your projector: the time, what’s happening now, minutes left and what’s next. Save your class lists once for the name picker, spinner wheel and animal race. No sign-up.
+- [Word of the Day and Question of the Day for the Classroom](https://pizarrapad.telarlabs.net/word-of-the-day/): A new vocabulary word with its meaning and an example sentence, and a new discussion question, every day. Show them full screen on your projector or put them on the board. Free, no sign-up.
+- [About](https://pizarrapad.telarlabs.net/about/): About PizarraPad, the free online board for teachers, by Telar Labs.
+
+## Other free tools from Telar Labs
+
+- [Telar Labs](https://telarlabs.net): Free tools and guides for teachers, schools and organizers.
+- [QuizPolice](https://quizpolice.telarlabs.net): Free quiz monitoring: see when students leave a Google Forms, Microsoft Forms or Wayground quiz. Plus grade tools and practice games.
+- [DraftTrail](https://drafttrail.telarlabs.net): Free writing-process recorder: see how an essay was written, step by step. Plus writing tools and guides on AI and student writing.
+- [Tixward](https://tixward.telarlabs.net): Free event tickets, bookings, donation and collection pages, plus free school and event tools: scoresheets, certificates, raffles, Secret Santa.
+- [Telar Clips](https://clips.telarlabs.net): Free motion backgrounds, illustrated scenes and green screens for videos, programs and greetings.
+- [Telar Stories](https://stories.telarlabs.net): Free narrated picture-book story videos for kids, with printable activity sheets.
